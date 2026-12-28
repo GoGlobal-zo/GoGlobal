@@ -1,1 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071629">
+<meta name="description" content="AquaWorld — магазин аквариумных рыб.">
+<title>AquaWorld — Мир аквариумных рыб</title>
 
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ color:#f1f7ff;
+ background:
+ linear-gradient(rgba(4,17,38,.87),rgba(4,17,38,.91)),
+ url("assets/background.jpg") center center / cover fixed no-repeat;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+.bubbles{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:0;
+}
+
+.bubble{
+ position:absolute;
+ bottom:-30px;
+ border:1px solid #9eeaff70;
+ border-radius:50%;
+ background:#9eeaff12;
+ animation:rise linear infinite;
+}
+
+@keyframes rise{
+ from{transform:translateY(0);opacity:0}
+ 10%{opacity:.6}
+ 90%{opacity:.4}
+ to{transform:translateY(-110vh);opacity:0}
+}
+
+header{
+ position:relative;
+ z-index:2;
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+ background:#06172be8;
+ border-bottom:1px solid #ffffff18;
+ backdrop-filter:blur(12px);
+}
+
+.logo{
+ font-size:27px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+.logo span{color:#39d5e9}
+
+nav{
+ display:flex;
+ gap:23px;
+}
+
+nav a{
+ text-decoration:none;
+ color:#c5d7e8;
+ font-size:14px;
+ transition:.2s;
+}
+
+nav a:hover{color:#48d7ed}
+
+.hero{
+ position:relative;
+ z-index:1;
+ text-align:center;
+ padding:100px 20px;
+ background:linear-gradient(120deg,#07162955,#063d5955);
+}
+
+.hero small{
+ color:#54d9ed;
+ letter-spacing:4px;
+ font-weight:bold;
+}
+
+.hero h1{
+ font-size:clamp(34px,6vw,57px);
+ margin:20px 0;
+ line-height:1.15;
+}
+
+.hero p{
+ color:#d0e0ed;
+ font-size:16px;
+ line-height:1.8;
+}
+
+.hero button{
+ margin-top:30px;
+ padding:15px 35px;
+ border:0;
+ border-radius:8px;
+ background:#16b6d1;
+ color:#061b2c;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.hero button:hover{
+ background:#67e6f5;
+ transform:translateY(-2px);
+}
+
+.section{
+ position:relative;
+ z-index:1;
+ padding:65px 6%;
+ background:rgba(5,20,39,.23);
+}
+
+.section-title{
+ text-align:center;
+ margin-bottom:12px;
+ font-size:32px;
+}
+
+.section-subtitle{
+ text-align:center;
+ color:#c0d1df;
+ margin-bottom:38px;
+ font-size:14px;
+}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+ gap:24px;
+ max-width:1400px;
+ margin:auto;
+}
+
+.card{
+ background:rgba(10,32,55,.94);
+ border:1px solid #31516a;
+ border-radius:14px;
+ overflow:hidden;
+ transition:.3s;
+ backdrop-filter:blur(8px);
+}
+
+.card:hover{
+ transform:translateY(-6px);
+ border-color:#29c4df;
+ box-shadow:0 12px 35px #0007;
+}
+
+.card img{
+ width:100%;
+ height:225px;
+ object-fit:cover;
+ display:block;
+ background:#102d43;
+}
+
+.info{padding:19px}
+
+.info h3{
+ font-size:19px;
+ margin-bottom:9px;
+}
+
+.info p{
+ color:#b0c4d5;
+ font-size:13px;
+ line-height:1.6;
+ min-height:40px;
+}
+
+.price-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin:20px 0 17px;
+}
+
+.current-price{
+ font-size:19px;
+ font-weight:bold;
+ color:#54e1ed;
+ white-space:nowrap;
+}
+
+.old-price{
+ color:#ff7777;
+ font-size:13px;
+ text-decoration:line-through;
+ text-decoration-color:#ff4545;
+ text-decoration-thickness:2px;
+ white-space:nowrap;
+}
+
+.discount-label{
+ color:#ff7777;
+ font-size:10px;
+ margin-top:4px;
+ text-align:right;
+}
+
+.order{
+ display:block;
+ text-align:center;
+ padding:13px;
+ border-radius:7px;
+ background:#087f9d;
+ color:white;
+ font-size:14px;
+ font-weight:bold;
+ text-decoration:none;
+ transition:.2s;
+}
+
+.order:hover{
+ background:#13b5d0;
+ color:#061629;
+}
+
+.about{
+ position:relative;
+ z-index:1;
+ text-align:center;
+ padding:60px 8%;
+ background:rgba(5,22,41,.78);
+ border-top:1px solid #ffffff12;
+ border-bottom:1px solid #ffffff12;
+}
+
+.about h2{
+ font-size:29px;
+ margin-bottom:18px;
+}
+
+.about p{
+ color:#c0d1df;
+ max-width:650px;
+ margin:auto;
+ line-height:1.9;
+}
+
+footer{
+ position:relative;
+ z-index:1;
+ text-align:center;
+ padding:35px 15px;
+ background:rgba(3,14,28,.94);
+ color:#b8cada;
+ line-height:2;
+}
+
+footer h2{
+ color:#48d6e8;
+ margin-bottom:10px;
+}
+
+@media(max-width:600px){
+ body{
+  background-attachment:scroll;
+ }
+
+ header{padding:19px 5%}
+ .logo{font-size:23px}
+ nav{gap:13px}
+ nav a{font-size:12px}
+ .hero{padding:75px 18px}
+ .section{padding:48px 5%}
+ .products{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+ }
+ .card img{height:155px}
+ .info{padding:12px}
+ .info h3{font-size:15px}
+ .info p{font-size:11px;min-height:55px}
+ .current-price{font-size:15px}
+ .old-price{font-size:11px}
+ .price-row{gap:4px}
+ .order{font-size:11px;padding:11px 5px}
+ .section-title{font-size:26px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bubbles" id="bubbles"></div>
+
+<header>
+ <div class="logo">AQUA<span>WORLD</span></div>
+ <nav>
+  <a href="#catalog">Каталог</a>
+  <a href="#about">О магазине</a>
+  <a href="#contacts">Контакты</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <small>AQUARIUM COLLECTION</small>
+ <h1>Откройте мир<br>подводной красоты</h1>
+ <p>
+ Экзотические и аквариумные рыбы.<br>
+ Узнайте больше о нашем ассортименте.
+ </p>
+ <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+  Перейти в каталог
+ </button>
+</section>
+
+<section class="section" id="catalog">
+ <h2 class="section-title">Наш каталог</h2>
+ <p class="section-subtitle">
+ Выберите интересующий вас вид
+ </p>
+
+ <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+ <h2>О AquaWorld</h2>
+ <p>
+ AquaWorld — магазин аквариумного мира.
+ Здесь вы можете ознакомиться с разными видами рыб,
+ узнать цены, наличие и особенности содержания.
+ </p>
+</section>
+
+<footer id="contacts">
+ <h2>AQUAWORLD</h2>
+ <p>Консультации и информация о наличии</p>
+ <p>WhatsApp: +7 777 666 06 91</p>
+ <p>©️ 2026 AquaWorld. Все права защищены.</p>
+</footer>
+
+<script>
+const fish = [
+ {
+  name:"Пиранья Наттерера",
+  image:"piranha.jpg",
+  description:"Экзотическая хищная рыба.",
+  price:20000,
+  old:22000
+ },
+ {
+  name:"Неон",
+  image:"neon.jpg",
+  description:"Яркая небольшая стайная рыбка.",
+  price:500,
+  old:2500
+ },
+ {
+  name:"Дискус",
+  image:"discus.jpg",
+  description:"Красивая тропическая рыба.",
+  price:20000,
+  old:23000
+ },
+ {
+  name:"Змееголов",
+  image:"snakehead.jpg",
+  description:"Необычная крупная хищная рыба.",
+  price:30000,
+  old:33000
+ },
+ {
+  name:"Паку",
+  image:"pacu.jpg",
+  description:"Крупная пресноводная рыба.",
+  price:4000,
+  old:6000
+ },
+ {
+  name:"Арована Silver",
+  image:"silver-arowana.jpg",
+  description:"Эффектная серебристая рыба.",
+  price:20000,
+  old:23000
+ },
+ {
+  name:"Гурами",
+  image:"gourami.jpg",
+  description:"Популярная лабиринтовая рыбка.",
+  price:699,
+  old:2699
+ },
+ {
+  name:"Астронотус",
+  image:"oscar.jpg",
+  description:"Крупная территориальная рыба.",
+  price:6999,
+  old:8999
+ },
+ {
+  name:"Петушок",
+  image:"betta.jpg",
+  description:"Рыба с красивыми плавниками.",
+  price:5999,
+  old:7999
+ },
+ {
+  name:"Тетрадон Фахака",
+  image:"fahaka-puffer.jpg",
+  description:"Необычная пресноводная рыба.",
+  price:7500,
+  old:9500
+ }
+];
+
+const products=document.getElementById("products");
+
+const formatPrice=n=>n.toLocaleString("ru-RU")+" ₸";
+
+fish.forEach(fish=>{
+ const message=encodeURIComponent(
+  "Здравствуйте! Хочу узнать о рыбе "+fish.name+
+  ". Цена: "+formatPrice(fish.price)+
+  ". Подскажите наличие и условия содержания."
+ );
+
+ products.innerHTML+=`
+ <article class="card">
+  <img src="assets/${fish.image}"
+       alt="${fish.name}"
+       loading="lazy">
+  <div class="info">
+   <h3>${fish.name}</h3>
+   <p>${fish.description}</p>
+
+   <div class="price-row">
+    <div class="current-price">
+     ${formatPrice(fish.price)}
+    </div>
+    <div>
+     <div class="old-price">
+      ${formatPrice(fish.old)}
+     </div>
+     <div class="discount-label">Старая цена</div>
+    </div>
+   </div>
+
+   <a class="order"
+      href="https://wa.me/77776660691?text=${message}"
+      target="_blank"
+      rel="noopener">
+      Узнать подробнее
+   </a>
+  </div>
+ </article>`;
+});
+
+// Небольшие пузырьки
+const bubbles=document.getElementById("bubbles");
+
+for(let i=0;i<28;i++){
+ const bubble=document.createElement("span");
+ bubble.className="bubble";
+ bubble.style.left=Math.random()*100+"%";
+ bubble.style.animationDuration=(12+Math.random()*20)+"s";
+ bubble.style.animationDelay=(-Math.random()*25)+"s";
+
+ const size=3+Math.random()*5;
+ bubble.style.width=size+"px";
+ bubble.style.height=size+"px";
+
+ bubbles.appendChild(bubble);
+}
+</script>
+
+</body>
+</html>
